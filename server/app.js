@@ -1,7 +1,10 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
-
+import checkAuth from "./middlewares/auth.js";
+// import dirRoutes from "./routes/dirRoutes.js";
+// import fileRoutes from "./routes/fileRoutes.js";
+// import userRoutes from "./routes/userRoutes.js";
 
 const app = express();
 const port = 4000;
@@ -14,7 +17,9 @@ app.use(cors({
   credentials: true,
 }));
 
-
+// app.use("/file", checkAuth, fileRoutes);
+// app.use("/directory", checkAuth, dirRoutes);
+// app.use("/user", userRoutes);
 
 app.use((err, req, res, next) => {
   res.status(500).json({ message: "Something Went wrong" });
